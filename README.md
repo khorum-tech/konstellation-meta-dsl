@@ -18,9 +18,6 @@ aAdd the repository and dependency to your `build.gradle.kts`:
 ```kotlin
 repositories {
     mavenCentral()
-    maven {
-        url = uri("https://open-reliquary.nyc3.cdn.digitaloceanspaces.com")
-    }
 }
 
 dependencies {

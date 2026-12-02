@@ -30,13 +30,15 @@ Debug KSP logging: `./gradlew clean build -Ddebug=true`
 
 ## Publishing
 
-Artifacts are published to DigitalOcean Spaces (`open-reliquary` bucket). Requires secrets: `DO_SPACES_API_KEY`, `DO_SPACES_SECRET`, `GPG_SIGNING_KEY`, `GPG_SIGNING_PASSWORD`.
+Releases go to Maven Central (namespace `org.khorum.oss`) through the `com.vanniktech.maven.publish` plugin and the shared workflows in `khorum-tech/public-cicd`.
 
-```bash
-./gradlew uploadToDigitalOceanSpaces
-```
+- **Create Release** (Actions tab, run by hand) tags `main` as `v` + `VERSION` (a trailing `-SNAPSHOT` is dropped), creates the GitHub release and starts `release.yml`.
+- **release.yml** runs build, detekt and tests, publishes to Maven Central, then bumps `VERSION` on `main` to the next patch.
+- **publish.yml** (run by hand) tests the setup: `dry-run`, `snapshot` or `upload` (uploads without releasing).
 
-GPG signing is required by default. Key is read from `khorum-signing.asc` at project root or `GPG_SIGNING_KEY` env var.
+Secrets: `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `GPG_SIGNING_KEY`, `GPG_SIGNING_PASSWORD`.
+
+Local check without credentials: `./gradlew publishToMavenLocal` (unsigned unless `signingInMemoryKey` is set).
 
 ## Architecture
 
