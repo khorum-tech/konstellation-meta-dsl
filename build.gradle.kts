@@ -1,7 +1,8 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinJvm
 import org.gradle.kotlin.dsl.invoke
 import org.gradle.kotlin.dsl.named
 import org.jetbrains.dokka.gradle.DokkaTask
-import org.khorum.oss.plugins.open.secrets.getPropertyOrEnv
 import java.net.URI
 import java.util.Properties
 import kotlin.apply
@@ -15,16 +16,13 @@ plugins {
     id("io.gitlab.arturbosch.detekt") version "1.23.6"
     id("org.jetbrains.kotlinx.kover") version "0.9.1"
     id("org.sonarqube") version "7.0.0.6105"
-    id("org.khorum.oss.plugins.open.pipeline") version "1.0.3"
-    id("org.khorum.oss.plugins.open.secrets") version "1.0.3"
-    signing
-
-    id("org.khorum.oss.plugins.open.publishing.maven-generated-artifacts") version "1.0.5"
-    id("org.khorum.oss.plugins.open.publishing.digital-ocean-spaces") version "1.0.5"
+    id("com.vanniktech.maven.publish") version "0.34.0"
 }
 
 group = "org.khorum.oss.konstellation"
-version = file("VERSION").readText().trim()
+// -Psnapshot=true publishes VERSION-SNAPSHOT to the Central Portal snapshot repository.
+val isSnapshot = providers.gradleProperty("snapshot").orNull == "true"
+version = file("VERSION").readText().trim() + if (isSnapshot) "-SNAPSHOT" else ""
 
 java {
     toolchain {
@@ -89,7 +87,7 @@ tasks.named<DokkaTask>("dokkaJavadoc") {
             skipDeprecated.set(true)
             jdkVersion.set(17)
             sourceLink {
-                val uri: URI = URI.create("https://github.com/violabs/konstellation")
+                val uri: URI = URI.create("https://github.com/khorum-tech/konstellation-meta-dsl")
                 this.remoteUrl.set(uri.toURL())
                 this.remoteLineSuffix.set("#L")
                 this.localDirectory.set(project.projectDir)
@@ -98,52 +96,55 @@ tasks.named<DokkaTask>("dokkaJavadoc") {
     }
 }
 
-signing {
-    useInMemoryPgpKeys(
-        providers.environmentVariable("GPG_SIGNING_KEY").orNull,
-        providers.environmentVariable("GPG_SIGNING_PASSWORD").orNull
+mavenPublishing {
+    // Builds the -sources.jar and the Dokka -javadoc.jar that Maven Central requires.
+    configure(
+        KotlinJvm(
+            javadocJar = JavadocJar.Dokka("dokkaJavadoc"),
+            sourcesJar = true,
+        )
     )
-    sign(publishing.publications)
-}
 
-tasks.withType<PublishToMavenRepository>().configureEach {
-    dependsOn(tasks.withType<Sign>())
-}
+    coordinates("org.khorum.oss.konstellation", "konstellation-meta-dsl", version.toString())
 
-digitalOceanSpacesPublishing {
-    bucket = "open-reliquary"
-    accessKey = project.getPropertyOrEnv("spaces.key", "DO_SPACES_API_KEY")
-    secretKey = project.getPropertyOrEnv("spaces.secret", "DO_SPACES_SECRET")
-    publishedVersion = version.toString()
-    signingRequired = true
-}
+    // Central Portal upload. Needs the mavenCentralUsername / mavenCentralPassword Gradle
+    // properties (a Portal user token). `publishToMavenCentral` uploads and leaves the
+    // deployment in the Portal for review; `publishAndReleaseToMavenCentral` also releases it.
+    publishToMavenCentral()
 
-mavenGeneratedArtifacts {
-    publicationName = "digitalOceanSpaces"
-    name = "Konstellation DSL Builder Metadata"
-    description = """
-            Classes for use alongside the Konstellation DSL Builder.
-        """
-    websiteUrl = "https://github.com/violabs/konstellation/tree/main/meta-dsl"
-
-    licenses {
-        license {
-            name = "Apache License, Version 2.0"
-            url = "https://www.apache.org/licenses/LICENSE-2.0"
-        }
+    // Central requires signatures. Sign only when a key is supplied (CI passes it as
+    // ORG_GRADLE_PROJECT_signingInMemoryKey), so publishToMavenLocal works without one.
+    if (!providers.gradleProperty("signingInMemoryKey").orNull.isNullOrBlank()) {
+        signAllPublications()
     }
 
-    developers {
-        developer {
-            id = "violabs"
-            name = "Violabs Team"
-            email = "support@violabs.io"
-            organization = "Violabs Software"
-        }
-    }
+    pom {
+        name.set("Konstellation DSL Builder Metadata")
+        description.set("Annotations and runtime helpers for use alongside the Konstellation DSL Builder.")
+        url.set("https://github.com/khorum-tech/konstellation-meta-dsl")
 
-    scm {
-        connection = "https://github.com/violabs/konstellation.git"
+        licenses {
+            license {
+                name.set("Apache License, Version 2.0")
+                url.set("https://www.apache.org/licenses/LICENSE-2.0")
+            }
+        }
+
+        developers {
+            developer {
+                id.set("khorum-oss")
+                name.set("Khorum OSS Team")
+                email.set("khorum.oss@gmail.com")
+                organization.set("Khorum OSS")
+                organizationUrl.set("https://github.com/khorum-tech")
+            }
+        }
+
+        scm {
+            url.set("https://github.com/khorum-tech/konstellation-meta-dsl")
+            connection.set("scm:git:https://github.com/khorum-tech/konstellation-meta-dsl.git")
+            developerConnection.set("scm:git:ssh://git@github.com/khorum-tech/konstellation-meta-dsl.git")
+        }
     }
 }
 
