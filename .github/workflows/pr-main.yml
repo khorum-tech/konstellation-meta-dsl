@@ -35,11 +35,9 @@ jobs:
       min-coverage-overall: 40
 
   coverage:
-    name: Coverage Upload & SonarCloud
+    name: Coverage Upload
     needs: unit-tests
     uses: khorum-tech/public-cicd/.github/workflows/gradle-coverage-upload.yml@main
-    with:
-      sonar-enabled: true
     secrets: inherit
 
   maven-dry-run:
