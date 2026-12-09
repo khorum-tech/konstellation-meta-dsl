@@ -163,25 +163,25 @@ data class Person(
 
 #### `@PrivateDslProperty`
 
-Controls generated accessor behavior for private properties. Defaults differ from `@PublicDslProperty` —
-`wrapInFunction` defaults to `true`.
+Controls generated accessor behavior for private properties. Defaults differ from `@PublicDslProperty`:
+`restrictSetter` and `wrapInFunction` both default to `true`.
 
 | Parameter        | Type      | Default | Description                                      |
 |------------------|-----------|---------|--------------------------------------------------|
-| `restrictSetter` | `Boolean` | `false` | When `true`, disables the direct setter          |
+| `restrictSetter` | `Boolean` | `true`  | When `true`, disables the direct setter          |
 | `wrapInFunction` | `Boolean` | `true`  | When `true`, generates a function-based accessor |
 
 ```kotlin
 @GeneratedDsl
 data class Person(
     @PrivateDslProperty
-    private val age: Int,                              // setter + function
+    private val age: Int,                              // function only
 
-    @PrivateDslProperty(restrictSetter = true)
-    private val position: Int = 0,                     // disables setter
+    @PrivateDslProperty(restrictSetter = false)
+    private val position: Int = 0,                     // setter + function
 
-    @PrivateDslProperty(wrapInFunction = false)
-    private val amount: Int                            // restricts function call
+    @PrivateDslProperty(restrictSetter = false, wrapInFunction = false)
+    private val amount: Int                            // setter only
 )
 ```
 
@@ -353,8 +353,8 @@ Enables single-input transform functions for properties with single-constructor 
 
 | Parameter          | Type                    | Default | Description                                           |
 |--------------------|-------------------------|---------|-------------------------------------------------------|
-| `validFunctioName` | `String`                | ""      | Name of the valid function - can use template instead |
-| `validTemplate`    | `ValidFunctionTemplate` | `NONE`  | Transform template                                    |
+| `validFunctionName` | `String`                | ""      | Name of the valid function - can use template instead |
+| `validTemplate`    | `ValidFunctionTemplate` | `SELF`  | Transform template                                    |
 
 Options for `ValidFunctionTemplate`:
 

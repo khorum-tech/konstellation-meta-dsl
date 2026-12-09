@@ -140,8 +140,7 @@ class AnnotationDefaultsTest {
             assertParameterNames(PrivateDslProperty::class, listOf("restrictSetter", "wrapInFunction"))
         }
 
-        // The README and IMPLEMENTATION_GUIDE document false here, but the annotation (and the
-        // published 1.0.16) defaults to true. This pins what consumers get today.
+        // Private properties restrict the setter by default; public ones don't.
         @Test
         fun `restrictSetter has a default`() {
             assertDefault(PrivateDslProperty::class, "restrictSetter", true)

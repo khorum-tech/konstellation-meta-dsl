@@ -110,19 +110,19 @@ fun address(value: String) { this.address = value }
 
 ### `@PrivateDslProperty` (property-level) — Private Property Accessor Control
 
-Controls how generated accessors behave for **private** properties. Key difference from `@PublicDslProperty`: `wrapInFunction` defaults to `true`.
+Controls how generated accessors behave for **private** properties. Key difference from `@PublicDslProperty`: `restrictSetter` and `wrapInFunction` both default to `true`.
 
 **Parameters:**
-- `restrictSetter: Boolean = false` — when `true`, the direct setter is not generated
+- `restrictSetter: Boolean = true` — when `true`, the direct setter is not generated
 - `wrapInFunction: Boolean = true` — when `true`, a function-based accessor is generated
 
 **Combinations:**
 
 | `restrictSetter` | `wrapInFunction` | Generated Accessors |
 |-------------------|-------------------|---------------------|
-| `false` (default) | `true` (default) | setter + function |
+| `false` | `true` (default) | setter + function |
 | `false` | `false` | setter only |
-| `true` | `true` | function only |
+| `true` (default) | `true` (default) | function only |
 | `true` | `false` | nothing |
 
 ---
@@ -396,7 +396,7 @@ Is property a Map type?
            otherwise generate default map accessors
 
 Is property private?
-  └─ YES → check for @PrivateDslProperty (defaults: restrictSetter=false, wrapInFunction=true)
+  └─ YES → check for @PrivateDslProperty (defaults: restrictSetter=true, wrapInFunction=true)
   └─ NO  → check for @PublicDslProperty (defaults: restrictSetter=false, wrapInFunction=false)
            if not annotated, generate setter only
 

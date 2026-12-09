@@ -5,7 +5,7 @@ import org.khorum.oss.konstellation.metaDsl.annotation.defaults.state.DefaultSta
 
 @Target(AnnotationTarget.PROPERTY)
 @Retention(AnnotationRetention.SOURCE)
-@DefaultState(DefaultStateType.TRUE)
+@DefaultState(DefaultStateType.FALSE)
 annotation class DefaultFalse(
     val validFunctionName: String = "",
     val validTemplate: ValidFunctionTemplate = ValidFunctionTemplate.SELF,
