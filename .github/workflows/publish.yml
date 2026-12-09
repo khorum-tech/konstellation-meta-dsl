@@ -5,7 +5,7 @@ run-name: Publish (${{ inputs.mode }}) by ${{ github.actor }}
 #   dry-run  Builds the jars, sources, javadoc and POM into a throwaway local Maven repo and
 #            attaches them to the run. Signs them when GPG_SIGNING_KEY is set. Needs no
 #            Sonatype account, so it works today.
-#   snapshot Publishes VERSION-SNAPSHOT (e.g. 1.0.15-SNAPSHOT) to the Central Portal snapshot
+#   snapshot Publishes VERSION-SNAPSHOT (e.g. 1.0.17-SNAPSHOT) to the Central Portal snapshot
 #            repository. Uses up no release version and leaves nothing to drop afterwards.
 #            Needs MAVEN_CENTRAL_USERNAME and MAVEN_CENTRAL_PASSWORD, and SNAPSHOTs enabled for
 #            the org.khorum.oss namespace on central.sonatype.com. Signing is optional.
@@ -31,7 +31,11 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: khorum-tech/public-cicd/.github/workflows/gradle-maven-central-publish.yml@main
+    uses: khorum-tech/public-cicd/.github/workflows/gradle-maven-central-publish.yml@eaccdf98275bb882330dad8891d85543f75bb03f # public-cicd main (PR 6 merge)
     with:
       mode: ${{ inputs.mode }}
-    secrets: inherit
+    secrets:
+      MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+      MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
+      GPG_SIGNING_PASSWORD: ${{ secrets.GPG_SIGNING_PASSWORD }}

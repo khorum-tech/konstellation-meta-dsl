@@ -4,46 +4,7 @@
       <verify-metadata>true</verify-metadata>
       <verify-signatures>true</verify-signatures>
       <trusted-artifacts>
-         <trust group="com.fasterxml.jackson.core" name="jackson-annotations"/>
-         <trust group="com.fasterxml.jackson.core" name="jackson-core"/>
-         <trust group="com.fasterxml.jackson.dataformat" name="jackson-dataformat-xml"/>
-         <trust group="com.fasterxml.jackson.module" name="jackson-module-jaxb-annotations"/>
-         <trust group="com.fasterxml.jackson.module" name="jackson-module-kotlin"/>
-         <trust group="com.fasterxml.woodstox" name="woodstox-core"/>
-         <trust group="com.soywiz.korlibs.korte" name="korte-jvm"/>
-         <trust group="com.squareup.okhttp3" name="logging-interceptor"/>
-         <trust group="com.squareup.okhttp3" name="okhttp"/>
-         <trust group="com.squareup.okhttp3" name="okhttp-urlconnection"/>
-         <trust group="com.squareup.okio" name="okio"/>
-         <trust group="com.squareup.okio" name="okio-jvm"/>
-         <trust group="commons-codec" name="commons-codec"/>
-         <trust group="commons-io" name="commons-io"/>
-         <trust group="gradle" name="gradle"/>
-         <trust group="io.github.hakky54" name="sslcontext-kickstart"/>
-         <trust group="io.github.hakky54" name="sslcontext-kickstart-bom"/>
-         <trust group="io.github.hakky54" name="sslcontext-kickstart-parent"/>
-         <trust group="org.apache" name="apache"/>
-         <trust group="org.apache.commons" name="commons-compress"/>
-         <trust group="org.apache.commons" name="commons-lang3"/>
-         <trust group="org.apache.commons" name="commons-parent"/>
-         <trust group="org.apiguardian" name="apiguardian-api"/>
-         <trust group="org.bouncycastle" name="bcprov-jdk18on"/>
-         <trust group="org.jetbrains.intellij.deps"/>
-         <trust group="org.jspecify" name="jspecify"/>
-         <trust group="org.junit.jupiter" name="junit-jupiter-api"/>
-         <trust group="org.junit.jupiter" name="junit-jupiter-engine"/>
-         <trust group="org.junit.platform" name="junit-platform-commons"/>
-         <trust group="org.junit.platform" name="junit-platform-engine"/>
-         <trust group="org.junit.platform" name="junit-platform-launcher"/>
-         <trust group="org.opentest4j" name="opentest4j"/>
-         <trust group="org.slf4j" name="slf4j-api"/>
-         <trust group="org.slf4j" name="slf4j-bom"/>
-         <trust group="org.slf4j" name="slf4j-parent"/>
-         <trust group="org.sonarsource.parent" name="parent"/>
-         <trust group="org.sonarsource.scanner.gradle" name="sonarqube-gradle-plugin"/>
-         <trust group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library"/>
-         <trust group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library-batch-interface"/>
-         <trust group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library-parent"/>
+         <trust group="gradle" name="gradle" version="8.12.1"/>
       </trusted-artifacts>
       <ignored-keys>
          <ignored-key id="85911F425EC61B51" reason="Key couldn't be downloaded from any key server"/>
@@ -57,6 +18,7 @@
          <trusted-key id="120D6F34E627ED3A772EBBFE55C7E5E701832382" group="org.snakeyaml" name="snakeyaml-engine" version="2.6"/>
          <trusted-key id="13AC2213964ABE1D1C147C0E1939A2520BAB1D90" group="org.freemarker" name="freemarker" version="2.3.32"/>
          <trusted-key id="146D99B5F25E0FDB208C1B52DB5E38F8BD700D42" group="^org[.]khorum[.]oss[.]plugins[.]open($|([.].*))" regex="true"/>
+         <trusted-key id="1BE2DD4B1FCF252FE4F0A1D103281AA0289FF53A" group="com.soywiz.korlibs.korte" name="korte-jvm" version="4.0.10"/>
          <trusted-key id="1D217F8475EEE9F19AB8DD6B793FD5751A0F0780" group="^com[.]squareup($|([.].*))" regex="true"/>
          <trusted-key id="24D04176586361FDA94EE0315F7786DF73E61F56" group="^com[.]google[.]devtools[.]ksp($|([.].*))" regex="true"/>
          <trusted-key id="28118C070CB22A0175A2E8D43D12CA2AC19F3181" group="com.fasterxml.jackson.core" name="jackson-databind" version="2.12.7.1"/>
@@ -70,7 +32,6 @@
          <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="^org[.]jetbrains($|([.].*))" regex="true"/>
          <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4" group="org.jspecify" name="jspecify" version="1.0.0"/>
          <trusted-key id="475F3B8E59E6E63AA78067482C7B12F2A511E325" group="org.slf4j"/>
-         <trusted-key id="47EB6836245D2D40E89DFB4136D4E9618F3ADAB5" group="io.github.microutils"/>
          <trusted-key id="50A628FFAF58480736B1079FD1031D14464180E0" group="org.reactivestreams" name="reactive-streams" version="1.0.4"/>
          <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="^io[.]gitlab[.]arturbosch[.]detekt($|([.].*))" regex="true"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j"/>
@@ -403,22 +364,6 @@
       <component group="io.github.hakky54" name="sslcontext-kickstart-parent" version="8.3.6">
          <artifact name="sslcontext-kickstart-parent-8.3.6.pom">
             <sha256 value="5a1e0c21ee58f40bb31a9a4590ae939c3333fe81f4c030fcc185d7161e092d8a" origin="Generated by Gradle"/>
-         </artifact>
-      </component>
-      <component group="io.github.microutils" name="kotlin-logging" version="4.0.0-beta-2">
-         <artifact name="kotlin-logging-4.0.0-beta-2.module">
-            <sha256 value="a6546ecb317e8ac2bb2682ca60b85e12ffe88b6117655125bc6191106dedf5fe" origin="Generated by Gradle"/>
-         </artifact>
-         <artifact name="kotlin-logging-metadata-4.0.0-beta-2.jar">
-            <sha256 value="890fc81f51bd527e427e07de27d7674ce2c0202cf0eb2e0389db087f60746e67" origin="Generated by Gradle"/>
-         </artifact>
-      </component>
-      <component group="io.github.microutils" name="kotlin-logging-jvm" version="4.0.0-beta-2">
-         <artifact name="kotlin-logging-jvm-4.0.0-beta-2.jar">
-            <sha256 value="5ec4afc1719ab1cde315fa8660c325168f865bde191c1ae739ca47c3116b4058" origin="Generated by Gradle" reason="Artifact is not signed"/>
-         </artifact>
-         <artifact name="kotlin-logging-jvm-4.0.0-beta-2.pom">
-            <sha256 value="f73cfa6e5db3fe16ca73d77e8cfc9704425230b5853c08330b64c53decace22f" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
       <component group="io.gitlab.arturbosch.detekt" name="detekt-api" version="1.23.6">

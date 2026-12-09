@@ -7,44 +7,58 @@ import org.khorum.oss.konstellation.metaDsl.annotation.defaults.DefaultValue
 import org.khorum.oss.konstellation.metaDsl.annotation.defaults.state.DefaultState
 import org.khorum.oss.konstellation.metaDsl.annotation.defaults.state.standard.DefaultFalse
 import org.khorum.oss.konstellation.metaDsl.annotation.defaults.state.standard.DefaultTrue
+import org.khorum.oss.konstellation.metaDsl.annotation.defaults.state.standard.NegationFunctionTemplate
+import org.khorum.oss.konstellation.metaDsl.annotation.defaults.state.standard.ValidFunctionTemplate
 import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
+import kotlin.reflect.full.memberProperties
 import kotlin.reflect.full.primaryConstructor
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /**
  * Regression tests for annotation default parameter values.
  * Prevents accidental changes to defaults that would break consumers.
  *
- * Since annotations use SOURCE retention (not available at runtime via reflection on instances),
- * we test via Kotlin reflection on the annotation class constructors to verify default values.
+ * The annotations use SOURCE retention, so they never appear on runtime elements, but their
+ * classes are still compiled with their defaults. Calling an annotation's constructor through
+ * Kotlin reflection with only the required arguments creates an instance that carries the
+ * compiled defaults, and each test reads the actual value from it.
  */
 class AnnotationDefaultsTest {
 
     /**
-     * Helper: gets the default value for a parameter by name from an annotation class constructor.
-     * Asserts the parameter exists and has a default value.
+     * Helper: asserts that [paramName] is optional and that its compiled default equals
+     * [expectedDefault]. [requiredArgs] supplies values for the annotation's required parameters,
+     * so an instance can be built from the defaults alone.
      */
     private fun <T : Annotation> assertDefault(
         annotationClass: KClass<T>,
         paramName: String,
-        expectedDefault: Any?
+        expectedDefault: Any?,
+        requiredArgs: Map<String, Any> = emptyMap()
     ) {
         val constructor = annotationClass.primaryConstructor
             ?: error("No primary constructor for ${annotationClass.simpleName}")
         val param = constructor.parameters.find { it.name == paramName }
             ?: error("No parameter '$paramName' in ${annotationClass.simpleName}")
 
-        assertNotNull(
-            param.isOptional.takeIf { it },
-            "Parameter '$paramName' in ${annotationClass.simpleName} should have a default value $expectedDefault"
+        assertTrue(
+            param.isOptional,
+            "Parameter '$paramName' in ${annotationClass.simpleName} should have a default value"
         )
 
-        // For annotations with SOURCE retention, we can't invoke the constructor
-        // to read actual defaults. Instead we verify the parameter IS optional and
-        // the expected default matches what's documented in source.
-        // The compile-time contract test is that the annotation compiles with these defaults.
+        val args = requiredArgs.mapKeys { (name, _) ->
+            constructor.parameters.find { it.name == name }
+                ?: error("No parameter '$name' in ${annotationClass.simpleName}")
+        }
+        val instance = constructor.callBy(args)
+        val actual = annotationClass.memberProperties.first { it.name == paramName }.get(instance)
+
+        assertEquals(
+            expectedDefault, actual,
+            "Default of '$paramName' in ${annotationClass.simpleName}"
+        )
     }
 
     /**
@@ -126,9 +140,11 @@ class AnnotationDefaultsTest {
             assertParameterNames(PrivateDslProperty::class, listOf("restrictSetter", "wrapInFunction"))
         }
 
+        // The README and IMPLEMENTATION_GUIDE document false here, but the annotation (and the
+        // published 1.0.16) defaults to true. This pins what consumers get today.
         @Test
         fun `restrictSetter has a default`() {
-            assertDefault(PrivateDslProperty::class, "restrictSetter", false)
+            assertDefault(PrivateDslProperty::class, "restrictSetter", true)
         }
 
         @Test
@@ -151,12 +167,12 @@ class AnnotationDefaultsTest {
 
         @Test
         fun `packageName has a default`() {
-            assertDefault(DefaultEnum::class, "packageName", "")
+            assertDefault(DefaultEnum::class, "packageName", "", mapOf("value" to "A"))
         }
 
         @Test
         fun `className has a default`() {
-            assertDefault(DefaultEnum::class, "className", "")
+            assertDefault(DefaultEnum::class, "className", "", mapOf("value" to "A"))
         }
     }
 
@@ -174,17 +190,17 @@ class AnnotationDefaultsTest {
 
         @Test
         fun `packageName has a default`() {
-            assertDefault(DefaultValue::class, "packageName", "")
+            assertDefault(DefaultValue::class, "packageName", "", mapOf("value" to "1"))
         }
 
         @Test
         fun `className has a default`() {
-            assertDefault(DefaultValue::class, "className", "")
+            assertDefault(DefaultValue::class, "className", "", mapOf("value" to "1"))
         }
 
         @Test
         fun `inferType has a default`() {
-            assertDefault(DefaultValue::class, "inferType", true)
+            assertDefault(DefaultValue::class, "inferType", true, mapOf("value" to "1"))
         }
     }
 
@@ -271,7 +287,7 @@ class AnnotationDefaultsTest {
 
         @Test
         fun `replaceWith has a default`() {
-            assertDefault(DeprecatedDsl::class, "replaceWith", "")
+            assertDefault(DeprecatedDsl::class, "replaceWith", "", mapOf("message" to "old"))
         }
     }
 
@@ -359,6 +375,14 @@ class AnnotationDefaultsTest {
         fun `has expected parameters`() {
             assertParameterNames(DefaultFalse::class, listOf("validFunctionName", "validTemplate", "negationFunctionName", "negationTemplate"))
         }
+
+        @Test
+        fun `has expected defaults`() {
+            assertDefault(DefaultFalse::class, "validFunctionName", "")
+            assertDefault(DefaultFalse::class, "validTemplate", ValidFunctionTemplate.SELF)
+            assertDefault(DefaultFalse::class, "negationFunctionName", "")
+            assertDefault(DefaultFalse::class, "negationTemplate", NegationFunctionTemplate.NOT)
+        }
     }
 
     @Nested
@@ -366,6 +390,14 @@ class AnnotationDefaultsTest {
         @Test
         fun `has expected parameters`() {
             assertParameterNames(DefaultTrue::class, listOf("negationFunctionName", "negationTemplate", "validFunctionName", "validTemplate"))
+        }
+
+        @Test
+        fun `has expected defaults`() {
+            assertDefault(DefaultTrue::class, "negationFunctionName", "")
+            assertDefault(DefaultTrue::class, "negationTemplate", NegationFunctionTemplate.NOT)
+            assertDefault(DefaultTrue::class, "validFunctionName", "")
+            assertDefault(DefaultTrue::class, "validTemplate", ValidFunctionTemplate.SELF)
         }
     }
 
@@ -383,7 +415,7 @@ class AnnotationDefaultsTest {
 
         @Test
         fun `message has a default`() {
-            assertDefault(ValidateDsl::class, "message", "")
+            assertDefault(ValidateDsl::class, "message", "", mapOf("expression" to "it > 0"))
         }
     }
 }
