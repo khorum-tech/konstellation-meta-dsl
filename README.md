@@ -12,15 +12,15 @@ classes. You use this library together with the `konstellation-dsl` KSP processo
 ## Quick Start
 
 Both artifacts are on Maven Central under `org.khorum.oss.konstellation` and need **Java 21** or
-newer. The snippets below are copied from [examples/quickstart](examples/quickstart), which CI
-builds and runs against the published artifacts, so they stay in step with the latest release.
+newer. The snippets below match [examples/quickstart](examples/quickstart), which CI builds and
+runs against the published artifacts. CI also checks the versions shown here against the version
+catalog, the latest release and Maven Central, so they stay in step with each release.
 
 ### 1. Add the plugins and dependencies
 
 In your `build.gradle.kts`, add this library as a dependency and the `konstellation-dsl`
 processor through KSP:
 
-<!-- quickstart: examples/quickstart/build.gradle.kts -->
 ```kotlin
 plugins {
     kotlin("jvm") version "2.1.20"

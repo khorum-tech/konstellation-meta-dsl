@@ -1,12 +1,16 @@
 plugins {
-    kotlin("jvm") version "2.1.20"
-    id("com.google.devtools.ksp") version "2.1.20-1.0.32"
+    kotlin("jvm")
+    id("com.google.devtools.ksp")
     application
 }
 
+// Versions come from -Pquickstart.* properties; see settings.gradle.kts.
+fun quickstartVersion(name: String): String = providers.gradleProperty("quickstart.$name").orNull
+    ?: error("Pass -Pquickstart.$name=VERSION (see settings.gradle.kts)")
+
 dependencies {
-    implementation("org.khorum.oss.konstellation:konstellation-meta-dsl:1.0.16")
-    ksp("org.khorum.oss.konstellation:konstellation-dsl:2.0.15")
+    implementation("org.khorum.oss.konstellation:konstellation-meta-dsl:${quickstartVersion("metaDsl")}")
+    ksp("org.khorum.oss.konstellation:konstellation-dsl:${quickstartVersion("dsl")}")
 }
 
 kotlin {

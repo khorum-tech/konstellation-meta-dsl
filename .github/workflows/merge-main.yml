@@ -16,7 +16,7 @@ concurrency:
 jobs:
   coverage:
     name: Coverage (main baseline)
-    uses: khorum-tech/public-cicd/.github/workflows/gradle-coverage-upload.yml@eaccdf98275bb882330dad8891d85543f75bb03f # public-cicd main (PR 6 merge)
+    uses: khorum-tech/public-cicd/.github/workflows/gradle-coverage-upload.yml@fcd43f5bacc62d9be975aef0d175fb074ad823c3 # public-cicd main (PR 7 merge)
     with:
       ref: main
     secrets:
