@@ -10,13 +10,13 @@ import kotlin.collections.component1
 import kotlin.collections.component2
 
 plugins {
-    kotlin("jvm") version "2.1.20"
-    id("org.jetbrains.dokka") version "1.9.20"
-    id("com.google.devtools.ksp") version "2.1.20-1.0.32"
-    id("io.gitlab.arturbosch.detekt") version "1.23.6"
-    id("org.jetbrains.kotlinx.kover") version "0.9.1"
-    id("org.sonarqube") version "7.0.0.6105"
-    id("com.vanniktech.maven.publish") version "0.34.0"
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.kover)
+    alias(libs.plugins.sonarqube)
+    alias(libs.plugins.maven.publish)
 }
 
 group = "org.khorum.oss.konstellation"
@@ -30,20 +30,21 @@ java {
     }
 }
 
-sharedRepositories()
+// Maven Local is for local development only (for example, trying an unreleased build of a
+// dependency). Turn it on with -PuseMavenLocal=true or useMavenLocal=true in
+// ~/.gradle/gradle.properties. It only serves org.khorum artifacts, so nothing else can be
+// swapped in from ~/.m2.
+val useMavenLocal = providers.gradleProperty("useMavenLocal").map { it.toBoolean() }.getOrElse(false)
 
-val loggingVersion = "4.0.0-beta-2"
-val jupiterApiVersion = "6.0.0-M1"
+sharedRepositories()
 
 dependencies {
     implementation(kotlin("stdlib"))
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-
-    implementation("io.github.microutils:kotlin-logging:$loggingVersion")
+    implementation(libs.kotlin.reflect)
 
     testImplementation(kotlin("test")) // Kotlin’s own assert functions, optional but handy
-    testImplementation("org.junit.jupiter:junit-jupiter-api:$jupiterApiVersion")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(libs.junit.jupiter.api)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks.withType<Test> {
@@ -62,7 +63,11 @@ kotlin {
 
 fun Project.sharedRepositories() {
     repositories {
-        mavenLocal()
+        if (useMavenLocal) {
+            mavenLocal {
+                content { includeGroupByRegex("org\\.khorum(\\..*)?") }
+            }
+        }
         mavenCentral()
         maven { url = uri("https://www.jetbrains.com/intellij-repository/releases") }
     }

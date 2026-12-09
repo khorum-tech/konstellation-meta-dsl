@@ -1,53 +1,80 @@
 # Konstellation Meta DSL
 
-[![CI](https://github.com/khorum-oss/konstellation-metal-dsl/actions/workflows/pr-main.yml/badge.svg)](https://github.com/khorum-oss/konstellation-metal-dsl/actions/workflows/pr-main.yml)
+[![CI](https://github.com/khorum-tech/konstellation-meta-dsl/actions/workflows/pr-main.yml/badge.svg)](https://github.com/khorum-tech/konstellation-meta-dsl/actions/workflows/pr-main.yml)
 [![codecov](https://codecov.io/github/khorum-oss/konstellation-meta-dsl/graph/badge.svg?token=77u8b5h0WV)](https://codecov.io/github/khorum-oss/konstellation-meta-dsl)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=khorum-oss_konstellation-meta-dsl&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=khorum-oss_konstellation-meta-dsl)
-[![CodeQL](https://github.com/khorum-oss/konstellation-metal-dsl/actions/workflows/code-ql.yml/badge.svg)](https://github.com/khorum-oss/konstellation-metal-dsl/actions/workflows/code-ql.yml)
 
-A Kotlin Symbol Processing (KSP) library for automatically generating type-safe Kotlin DSLs from annotated data classes.
+The annotations and runtime helpers for [Konstellation](https://github.com/khorum-tech/konstellation-dsl),
+a Kotlin Symbol Processing (KSP) library that generates type-safe Kotlin DSLs from annotated data
+classes. You use this library together with the `konstellation-dsl` KSP processor.
 
-## Installation
+> This library is in active development and its APIs may change.
 
-> NOTE! This library is currently in beta and is subject to change. It is not available for konstellation-dsl:1.0.2
-> Please see the [konstellation-dsl](https://github.com/khorum-oss/konstellation-dsl) repository for the stable version
-> and what annotations are available.
+## Quick Start
 
-aAdd the repository and dependency to your `build.gradle.kts`:
+Both artifacts are on Maven Central under `org.khorum.oss.konstellation` and need **Java 21** or
+newer. The snippets below match [examples/quickstart](examples/quickstart), which CI builds and
+runs against the published artifacts. CI also checks the versions shown here against the version
+catalog, the latest release and Maven Central, so they stay in step with each release.
 
-```kotlin
-repositories {
-    mavenCentral()
-}
+### 1. Add the plugins and dependencies
 
-dependencies {
-    implementation("org.khorum.oss.konstellation:konstellation-meta-dsl:1.0.1")
-}
-```
-
-## Usage
-
-### 1. Configure KSP
+In your `build.gradle.kts`, add this library as a dependency and the `konstellation-dsl`
+processor through KSP:
 
 ```kotlin
 plugins {
+    kotlin("jvm") version "2.1.20"
     id("com.google.devtools.ksp") version "2.1.20-1.0.32"
+    application
 }
 
-ksp {
-    arg("projectRootClasspath", "com.yourcompany.yourproject")
-    arg("dslBuilderClasspath", "com.yourcompany.yourproject.builders")
-    arg("dslMarkerClass", "com.yourcompany.yourproject.YourDSL")
+dependencies {
+    implementation("org.khorum.oss.konstellation:konstellation-meta-dsl:1.0.16")
+    ksp("org.khorum.oss.konstellation:konstellation-dsl:2.0.15")
 }
 
-kotlin.sourceSets["main"].kotlin {
-    srcDir("build/generated/ksp/main/kotlin")
+kotlin {
+    jvmToolchain(21)
 }
 ```
 
-### 2. Annotate Your Classes
+KSP adds the generated sources to the build for you.
 
+### 2. Configure KSP
+
+<!-- quickstart: examples/quickstart/build.gradle.kts -->
 ```kotlin
+ksp {
+    arg("projectRootClasspath", "com.example.app")
+    arg("dslBuilderClasspath", "com.example.app")
+    arg("dslMarkerClass", "com.example.app.AppDsl")
+}
+```
+
+### 3. Add your DSL marker and builder interface
+
+Generated builders implement a `DslBuilder` interface that lives in the `dslBuilderClasspath`
+package, and are scoped by your `@DslMarker` annotation:
+
+<!-- quickstart: examples/quickstart/src/main/kotlin/com/example/app/DslBuilder.kt -->
+```kotlin
+@DslMarker
+annotation class AppDsl
+
+@AppDsl
+interface DslBuilder<T> : CoreDslBuilder<T> {
+    override fun build(): T
+}
+```
+
+### 4. Annotate your classes
+
+`@GeneratedDsl` generates the builder. `@RootDsl` also generates the top-level
+`databaseConfig { }` function:
+
+<!-- quickstart: examples/quickstart/src/main/kotlin/com/example/app/DatabaseConfig.kt -->
+```kotlin
+@RootDsl
 @GeneratedDsl
 data class DatabaseConfig(
     val host: String,
@@ -57,15 +84,18 @@ data class DatabaseConfig(
 )
 ```
 
-### 3. Use Your Generated DSL
+### 5. Use your generated DSL
 
+Boolean properties get an accessor function, so `ssl()` turns SSL on:
+
+<!-- quickstart: examples/quickstart/src/main/kotlin/com/example/app/Main.kt -->
 ```kotlin
-val config = databaseConfig {
-    host = "localhost"
-    port = 5432
-    database = "myapp"
-    ssl = true
-}
+    val config = databaseConfig {
+        host = "localhost"
+        port = 5432
+        database = "myapp"
+        ssl()
+    }
 ```
 
 ## Annotations
@@ -133,25 +163,25 @@ data class Person(
 
 #### `@PrivateDslProperty`
 
-Controls generated accessor behavior for private properties. Defaults differ from `@PublicDslProperty` —
-`wrapInFunction` defaults to `true`.
+Controls generated accessor behavior for private properties. Defaults differ from `@PublicDslProperty`:
+`restrictSetter` and `wrapInFunction` both default to `true`.
 
 | Parameter        | Type      | Default | Description                                      |
 |------------------|-----------|---------|--------------------------------------------------|
-| `restrictSetter` | `Boolean` | `false` | When `true`, disables the direct setter          |
+| `restrictSetter` | `Boolean` | `true`  | When `true`, disables the direct setter          |
 | `wrapInFunction` | `Boolean` | `true`  | When `true`, generates a function-based accessor |
 
 ```kotlin
 @GeneratedDsl
 data class Person(
     @PrivateDslProperty
-    private val age: Int,                              // setter + function
+    private val age: Int,                              // function only
 
-    @PrivateDslProperty(restrictSetter = true)
-    private val position: Int = 0,                     // disables setter
+    @PrivateDslProperty(restrictSetter = false)
+    private val position: Int = 0,                     // setter + function
 
-    @PrivateDslProperty(wrapInFunction = false)
-    private val amount: Int                            // restricts function call
+    @PrivateDslProperty(restrictSetter = false, wrapInFunction = false)
+    private val amount: Int                            // setter only
 )
 ```
 
@@ -323,8 +353,8 @@ Enables single-input transform functions for properties with single-constructor 
 
 | Parameter          | Type                    | Default | Description                                           |
 |--------------------|-------------------------|---------|-------------------------------------------------------|
-| `validFunctioName` | `String`                | ""      | Name of the valid function - can use template instead |
-| `validTemplate`    | `ValidFunctionTemplate` | `NONE`  | Transform template                                    |
+| `validFunctionName` | `String`                | ""      | Name of the valid function - can use template instead |
+| `validTemplate`    | `ValidFunctionTemplate` | `SELF`  | Transform template                                    |
 
 Options for `ValidFunctionTemplate`:
 

@@ -4,46 +4,7 @@
       <verify-metadata>true</verify-metadata>
       <verify-signatures>true</verify-signatures>
       <trusted-artifacts>
-         <trust group="com.fasterxml.jackson.core" name="jackson-annotations"/>
-         <trust group="com.fasterxml.jackson.core" name="jackson-core"/>
-         <trust group="com.fasterxml.jackson.dataformat" name="jackson-dataformat-xml"/>
-         <trust group="com.fasterxml.jackson.module" name="jackson-module-jaxb-annotations"/>
-         <trust group="com.fasterxml.jackson.module" name="jackson-module-kotlin"/>
-         <trust group="com.fasterxml.woodstox" name="woodstox-core"/>
-         <trust group="com.soywiz.korlibs.korte" name="korte-jvm"/>
-         <trust group="com.squareup.okhttp3" name="logging-interceptor"/>
-         <trust group="com.squareup.okhttp3" name="okhttp"/>
-         <trust group="com.squareup.okhttp3" name="okhttp-urlconnection"/>
-         <trust group="com.squareup.okio" name="okio"/>
-         <trust group="com.squareup.okio" name="okio-jvm"/>
-         <trust group="commons-codec" name="commons-codec"/>
-         <trust group="commons-io" name="commons-io"/>
-         <trust group="gradle" name="gradle"/>
-         <trust group="io.github.hakky54" name="sslcontext-kickstart"/>
-         <trust group="io.github.hakky54" name="sslcontext-kickstart-bom"/>
-         <trust group="io.github.hakky54" name="sslcontext-kickstart-parent"/>
-         <trust group="org.apache" name="apache"/>
-         <trust group="org.apache.commons" name="commons-compress"/>
-         <trust group="org.apache.commons" name="commons-lang3"/>
-         <trust group="org.apache.commons" name="commons-parent"/>
-         <trust group="org.apiguardian" name="apiguardian-api"/>
-         <trust group="org.bouncycastle" name="bcprov-jdk18on"/>
-         <trust group="org.jetbrains.intellij.deps"/>
-         <trust group="org.jspecify" name="jspecify"/>
-         <trust group="org.junit.jupiter" name="junit-jupiter-api"/>
-         <trust group="org.junit.jupiter" name="junit-jupiter-engine"/>
-         <trust group="org.junit.platform" name="junit-platform-commons"/>
-         <trust group="org.junit.platform" name="junit-platform-engine"/>
-         <trust group="org.junit.platform" name="junit-platform-launcher"/>
-         <trust group="org.opentest4j" name="opentest4j"/>
-         <trust group="org.slf4j" name="slf4j-api"/>
-         <trust group="org.slf4j" name="slf4j-bom"/>
-         <trust group="org.slf4j" name="slf4j-parent"/>
-         <trust group="org.sonarsource.parent" name="parent"/>
-         <trust group="org.sonarsource.scanner.gradle" name="sonarqube-gradle-plugin"/>
-         <trust group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library"/>
-         <trust group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library-batch-interface"/>
-         <trust group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library-parent"/>
+         <trust group="gradle" name="gradle" version="8.12.1"/>
       </trusted-artifacts>
       <ignored-keys>
          <ignored-key id="85911F425EC61B51" reason="Key couldn't be downloaded from any key server"/>
@@ -57,6 +18,7 @@
          <trusted-key id="120D6F34E627ED3A772EBBFE55C7E5E701832382" group="org.snakeyaml" name="snakeyaml-engine" version="2.6"/>
          <trusted-key id="13AC2213964ABE1D1C147C0E1939A2520BAB1D90" group="org.freemarker" name="freemarker" version="2.3.32"/>
          <trusted-key id="146D99B5F25E0FDB208C1B52DB5E38F8BD700D42" group="^org[.]khorum[.]oss[.]plugins[.]open($|([.].*))" regex="true"/>
+         <trusted-key id="1BE2DD4B1FCF252FE4F0A1D103281AA0289FF53A" group="com.soywiz.korlibs.korte" name="korte-jvm" version="4.0.10"/>
          <trusted-key id="1D217F8475EEE9F19AB8DD6B793FD5751A0F0780" group="^com[.]squareup($|([.].*))" regex="true"/>
          <trusted-key id="24D04176586361FDA94EE0315F7786DF73E61F56" group="^com[.]google[.]devtools[.]ksp($|([.].*))" regex="true"/>
          <trusted-key id="28118C070CB22A0175A2E8D43D12CA2AC19F3181" group="com.fasterxml.jackson.core" name="jackson-databind" version="2.12.7.1"/>
@@ -70,7 +32,6 @@
          <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="^org[.]jetbrains($|([.].*))" regex="true"/>
          <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4" group="org.jspecify" name="jspecify" version="1.0.0"/>
          <trusted-key id="475F3B8E59E6E63AA78067482C7B12F2A511E325" group="org.slf4j"/>
-         <trusted-key id="47EB6836245D2D40E89DFB4136D4E9618F3ADAB5" group="io.github.microutils"/>
          <trusted-key id="50A628FFAF58480736B1079FD1031D14464180E0" group="org.reactivestreams" name="reactive-streams" version="1.0.4"/>
          <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="^io[.]gitlab[.]arturbosch[.]detekt($|([.].*))" regex="true"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j"/>
@@ -320,11 +281,17 @@
          </artifact>
       </component>
       <component group="com.vanniktech" name="central-portal" version="0.34.0">
+         <artifact name="central-portal-0.34.0.jar">
+            <sha256 value="f47c96df5e76fae4351f8e8ef2a0054ed4cabef7f3373260c0f56fef263d2136" origin="Generated by Gradle"/>
+         </artifact>
          <artifact name="central-portal-0.34.0.module">
             <sha256 value="7dff0fd359da52e8f1264f1fe3d7953d00fd2ebc024aaf9aeabbdd7e750b8e3f" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
       <component group="com.vanniktech" name="gradle-maven-publish-plugin" version="0.34.0">
+         <artifact name="gradle-maven-publish-plugin-0.34.0.jar">
+            <sha256 value="1b304ae327d7034de19511f77ad227ba59d7358e8b51d18b09da7a253fec4c05" origin="Generated by Gradle"/>
+         </artifact>
          <artifact name="gradle-maven-publish-plugin-0.34.0.module">
             <sha256 value="ddbde597c9593c14ea35ead33ca0b59cc3fd5b9d36e354358ff66f6304981c71" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
@@ -403,22 +370,6 @@
       <component group="io.github.hakky54" name="sslcontext-kickstart-parent" version="8.3.6">
          <artifact name="sslcontext-kickstart-parent-8.3.6.pom">
             <sha256 value="5a1e0c21ee58f40bb31a9a4590ae939c3333fe81f4c030fcc185d7161e092d8a" origin="Generated by Gradle"/>
-         </artifact>
-      </component>
-      <component group="io.github.microutils" name="kotlin-logging" version="4.0.0-beta-2">
-         <artifact name="kotlin-logging-4.0.0-beta-2.module">
-            <sha256 value="a6546ecb317e8ac2bb2682ca60b85e12ffe88b6117655125bc6191106dedf5fe" origin="Generated by Gradle"/>
-         </artifact>
-         <artifact name="kotlin-logging-metadata-4.0.0-beta-2.jar">
-            <sha256 value="890fc81f51bd527e427e07de27d7674ce2c0202cf0eb2e0389db087f60746e67" origin="Generated by Gradle"/>
-         </artifact>
-      </component>
-      <component group="io.github.microutils" name="kotlin-logging-jvm" version="4.0.0-beta-2">
-         <artifact name="kotlin-logging-jvm-4.0.0-beta-2.jar">
-            <sha256 value="5ec4afc1719ab1cde315fa8660c325168f865bde191c1ae739ca47c3116b4058" origin="Generated by Gradle" reason="Artifact is not signed"/>
-         </artifact>
-         <artifact name="kotlin-logging-jvm-4.0.0-beta-2.pom">
-            <sha256 value="f73cfa6e5db3fe16ca73d77e8cfc9704425230b5853c08330b64c53decace22f" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
       <component group="io.gitlab.arturbosch.detekt" name="detekt-api" version="1.23.6">
@@ -854,6 +805,9 @@
          <artifact name="apiguardian-api-1.1.2.jar">
             <sha256 value="b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
+         <artifact name="apiguardian-api-1.1.2.module">
+            <sha256 value="e08028131375b357d1d28734e9a4fb4216da84b240641cb3ef7e7c7d628223fc" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
          <artifact name="apiguardian-api-1.1.2.pom">
             <sha256 value="32355081d109095c3d5d374d5a43b4f4c1b75d549e983ef50723e2772e5302a0" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
@@ -1263,6 +1217,9 @@
          <artifact name="kotlin-stdlib-1.9.22.jar">
             <sha256 value="6abe146c27864138b874ccccfe5f534e3eb923c99a1b7b5d45494ee5694f3e0a" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
+         <artifact name="kotlin-stdlib-1.9.22.module">
+            <sha256 value="f482314b5079c1455f6fb0d4257a745d101c6124ce961522ba86f9dc90901e47" origin="Generated by Gradle"/>
+         </artifact>
          <artifact name="kotlin-stdlib-1.9.22.pom">
             <sha256 value="cce2f15285ec8078a37746b57308a054042dd5cc25420c43f73b7857c2468f03" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
@@ -1284,8 +1241,14 @@
          </artifact>
       </component>
       <component group="org.jetbrains.kotlin" name="kotlin-stdlib" version="2.1.20">
+         <artifact name="kotlin-stdlib-2.1.20-all.jar">
+            <sha256 value="81e07de34e84b29e14f3fdef902f4bc4cf1d5da959b867df683fbe1cc54ce1e1" origin="Generated by Gradle"/>
+         </artifact>
          <artifact name="kotlin-stdlib-2.1.20.jar">
             <sha256 value="1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
+         <artifact name="kotlin-stdlib-2.1.20.module">
+            <sha256 value="55d296e45445f6c88699b0896706ea9550af87ad94873dc13b65bebbd5660a6f" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
          <artifact name="kotlin-stdlib-2.1.20.pom">
             <sha256 value="6750e1799ee502077dae5c3d599796f667606f60d35e95cb790448dc7912b40b" origin="Generated by Gradle" reason="Artifact is not signed"/>
@@ -1625,6 +1588,9 @@
          <artifact name="jspecify-1.0.0.jar">
             <sha256 value="1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
+         <artifact name="jspecify-1.0.0.module">
+            <sha256 value="d307ca77a54e18ac1ef1aaed4e5bbe014bd2f49f29e1d2f813e47c278283195b" origin="Generated by Gradle"/>
+         </artifact>
          <artifact name="jspecify-1.0.0.pom">
             <sha256 value="cdab929a3b95211f43d2090c5e2d0dfe8465960e378bc32b35841dab324433a6" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
@@ -1677,12 +1643,12 @@
             <sha256 value="9f20e02652885445a41bde08672ba7cfa10e9e80dbcc25fbdec30de0dd1455ac" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
          </artifact>
       </component>
-      <component group="org.junit" name="junit-bom" version="6.0.0-M1">
-         <artifact name="junit-bom-6.0.0-M1.module">
-            <sha256 value="253a64dcd01de98cafafdd1adcc8eda5a0e96ff242ad668f3d3d1d1fede25bcb" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+      <component group="org.junit" name="junit-bom" version="6.1.3">
+         <artifact name="junit-bom-6.1.3.module">
+            <sha256 value="9f5d57dadcfa07f7b38efcfb22b052ece188922a1df76b5a98e44a1df7a7701b" origin="Verified against Maven Central"/>
          </artifact>
-         <artifact name="junit-bom-6.0.0-M1.pom">
-            <sha256 value="2e0e60fbea9b80b9f883e26b936727663669cb36361e0770abe34004952c251c" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+         <artifact name="junit-bom-6.1.3.pom">
+            <sha256 value="a9000043610a3e90c852e779a6b1a8eb724a9f312cf5f7ddd57862b010c65dc8" origin="Verified against Maven Central"/>
          </artifact>
       </component>
       <component group="org.junit.jupiter" name="junit-jupiter-api" version="5.13.0-M2">
@@ -1692,21 +1658,24 @@
          <artifact name="junit-jupiter-api-5.13.0-M2.module">
             <sha256 value="4eb8b36fc45872f18c6a5bdf5a09bfc4e688c883e9c22de7bfe624bc3418c792" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
          </artifact>
-      </component>
-      <component group="org.junit.jupiter" name="junit-jupiter-api" version="6.0.0-M1">
-         <artifact name="junit-jupiter-api-6.0.0-M1.jar">
-            <sha256 value="89cbe60a9e1cb06b089a62ca9baa1c1c4118930ecd95fa46026a813ea7fa40bf" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
-         </artifact>
-         <artifact name="junit-jupiter-api-6.0.0-M1.module">
-            <sha256 value="af55274435e76f8be36a680a6d0a2ec8da812a981081f5d88f7d22dc96c1a213" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+         <artifact name="junit-jupiter-api-5.13.0-M2.pom">
+            <sha256 value="140b622b4c507d8de325d54d0950640e1647472b9492fd1bb06fc1a7e5aab7ef" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
-      <component group="org.junit.jupiter" name="junit-jupiter-engine" version="6.0.0-M1">
-         <artifact name="junit-jupiter-engine-6.0.0-M1.jar">
-            <sha256 value="26026a1e21d94b34a9cfa8da41469e5f67d03e12369dc43247eb8296ff232fff" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+      <component group="org.junit.jupiter" name="junit-jupiter-api" version="6.1.3">
+         <artifact name="junit-jupiter-api-6.1.3.jar">
+            <sha256 value="555d6cf20fa1710884dd01b86cc5785397ba73e21ada2d4b784f5f1a14dcafc4" origin="Verified against Maven Central"/>
          </artifact>
-         <artifact name="junit-jupiter-engine-6.0.0-M1.module">
-            <sha256 value="2972b49e8a5f37a876275d6885f548e07ff4d72c0b95acb76ad66e2dedf808d4" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+         <artifact name="junit-jupiter-api-6.1.3.module">
+            <sha256 value="ad9909c1fa88a579b2821a091a196c45a84bcd0f4fc7357990fdc73d3801c8a5" origin="Verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="org.junit.jupiter" name="junit-jupiter-engine" version="6.1.3">
+         <artifact name="junit-jupiter-engine-6.1.3.jar">
+            <sha256 value="414559e78bbfa3bdb2eab009ac3ab1e22369ac31117c270a0bd666da115c5c6c" origin="Verified against Maven Central"/>
+         </artifact>
+         <artifact name="junit-jupiter-engine-6.1.3.module">
+            <sha256 value="626a29f286c36d0f6f36409644371e12a3fe2bfcbb881e13f8265ac9de96bb77" origin="Verified against Maven Central"/>
          </artifact>
       </component>
       <component group="org.junit.platform" name="junit-platform-commons" version="1.13.0-M2">
@@ -1716,29 +1685,32 @@
          <artifact name="junit-platform-commons-1.13.0-M2.module">
             <sha256 value="8c4939a2991ab72cf72ef11140fbc26e767a7c2eb81dfc6531f8313e52bdf88e" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
          </artifact>
-      </component>
-      <component group="org.junit.platform" name="junit-platform-commons" version="6.0.0-M1">
-         <artifact name="junit-platform-commons-6.0.0-M1.jar">
-            <sha256 value="f1a71c4eaba1be27bf7e6b95ac81c2ae968b3bdd9b2f91804764cd16bcb0ad39" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
-         </artifact>
-         <artifact name="junit-platform-commons-6.0.0-M1.module">
-            <sha256 value="7df5e4a0b238afececc4411232c1e3785f4e0bfffe06146c6d301a1143a8c94c" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+         <artifact name="junit-platform-commons-1.13.0-M2.pom">
+            <sha256 value="ff3c20bcceeac91c2d875ac4f40c2f3357f5685513e7114ee80eac95ce23044c" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
-      <component group="org.junit.platform" name="junit-platform-engine" version="6.0.0-M1">
-         <artifact name="junit-platform-engine-6.0.0-M1.jar">
-            <sha256 value="07cd72332d53e64941b4b158dceaab24adf8284a26904873c97f6fc0c87234ab" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+      <component group="org.junit.platform" name="junit-platform-commons" version="6.1.3">
+         <artifact name="junit-platform-commons-6.1.3.jar">
+            <sha256 value="a4774ae923c109544034aeae7c762cf017fbcdd1342403ba90e0921984b608c3" origin="Verified against Maven Central"/>
          </artifact>
-         <artifact name="junit-platform-engine-6.0.0-M1.module">
-            <sha256 value="cc5acd534cebe649d7e840b5b9bda3ba276190d40ca53ae45b8423bac717b10f" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+         <artifact name="junit-platform-commons-6.1.3.module">
+            <sha256 value="a6f1218616341b599f6aa029a3768c6f956ab1d3216ed7250e4be5d79adfce7d" origin="Verified against Maven Central"/>
          </artifact>
       </component>
-      <component group="org.junit.platform" name="junit-platform-launcher" version="6.0.0-M1">
-         <artifact name="junit-platform-launcher-6.0.0-M1.jar">
-            <sha256 value="ca3682f3e27368dc81eaa9cb9fe37ba8e70f59cdb1dd61383de914702121ab5d" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+      <component group="org.junit.platform" name="junit-platform-engine" version="6.1.3">
+         <artifact name="junit-platform-engine-6.1.3.jar">
+            <sha256 value="21ad7ad3a35beda16387979317be1833a72a71d812f9a66ee4b9a7bafb56334c" origin="Verified against Maven Central"/>
          </artifact>
-         <artifact name="junit-platform-launcher-6.0.0-M1.module">
-            <sha256 value="a62033b24c606fa70138470b7ae051172778e0d054c9c7b4637dbe0405ca97f5" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
+         <artifact name="junit-platform-engine-6.1.3.module">
+            <sha256 value="70f5020adb4c91575025499a804b266e8fc2d027aa6e78febfa372be3a88cef5" origin="Verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="org.junit.platform" name="junit-platform-launcher" version="6.1.3">
+         <artifact name="junit-platform-launcher-6.1.3.jar">
+            <sha256 value="1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6" origin="Verified against Maven Central"/>
+         </artifact>
+         <artifact name="junit-platform-launcher-6.1.3.module">
+            <sha256 value="62d2198a3a779c54316bbe839e51623b3a6bd111e672d586dd9a3bbb222569e6" origin="Verified against Maven Central"/>
          </artifact>
       </component>
       <component group="org.khorum.oss.plugins.open" name="pipeline" version="1.0.3">
@@ -1875,10 +1847,16 @@
       </component>
       <component group="org.sonarsource.scanner.gradle" name="sonarqube-gradle-plugin" version="7.0.0.6105">
          <artifact name="sonarqube-gradle-plugin-7.0.0.6105.jar">
-            <sha256 value="1b309dfa51d778d1ada188e0ca4f0a3f67af68e07859b8f08081f85f43c956df" origin="Generated by Gradle"/>
+            <ignored-keys>
+               <ignored-key id="2B1042677FD8190C7B9FC0DC2161D72E7DCD4258" reason="PGP verification failed"/>
+            </ignored-keys>
+            <sha256 value="1b309dfa51d778d1ada188e0ca4f0a3f67af68e07859b8f08081f85f43c956df" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
          </artifact>
          <artifact name="sonarqube-gradle-plugin-7.0.0.6105.module">
-            <sha256 value="90bae4e5e4600c4bf873a6909f6d81247a959f4499fcb64a8879f5a2b456118c" origin="Generated by Gradle"/>
+            <ignored-keys>
+               <ignored-key id="2B1042677FD8190C7B9FC0DC2161D72E7DCD4258" reason="PGP verification failed"/>
+            </ignored-keys>
+            <sha256 value="90bae4e5e4600c4bf873a6909f6d81247a959f4499fcb64a8879f5a2b456118c" origin="Generated by Gradle" reason="A key couldn't be downloaded"/>
          </artifact>
       </component>
       <component group="org.sonarsource.scanner.lib" name="sonar-scanner-java-library" version="3.3.1.450">
