@@ -5,6 +5,8 @@ run-name: Create release by ${{ github.actor }}
 # it checks that vX.Y.Z is new and starts release.yml on main with the version and commit.
 # release.yml publishes that commit and creates the vX.Y.Z tag and GitHub release only once
 # Maven Central serves it, so a cancelled or failed release leaves no tag behind.
+# It stops without releasing when only VERSION or the ignore-paths below changed since the last
+# release tag, so pressing it twice, or after a docs or CI change, publishes nothing.
 # The steps live in khorum-tech/public-cicd (release-create.yml, tag-after-publish).
 on:
   workflow_dispatch:
@@ -16,7 +18,17 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: khorum-tech/public-cicd/.github/workflows/release-create.yml@c1e58a9da3221548a9a2db0b5b6e85bf2539cbe6 # public-cicd main (PR 11 merge)
+    uses: khorum-tech/public-cicd/.github/workflows/release-create.yml@ffc16371358af192c122d9be468fe203caf74aa2 # public-cicd feature/release-requires-changes; repin to its merge commit
     with:
       publish-workflow: release.yml
       tag-after-publish: true
+      # Stop when nothing that ships changed since the last release (VERSION is always ignored).
+      require-changes: true
+      ignore-paths: |
+        .github/**
+        .run/**
+        .vscode/**
+        docs/**
+        examples/**
+        **/*.md
+        .gitignore

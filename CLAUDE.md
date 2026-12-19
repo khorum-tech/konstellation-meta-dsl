@@ -32,7 +32,7 @@ Debug KSP logging: `./gradlew clean build -Ddebug=true`
 
 Releases go to Maven Central (namespace `org.khorum.oss`) through the `com.vanniktech.maven.publish` plugin and the shared workflows in `khorum-tech/public-cicd`.
 
-- **Create Release** (Actions tab, run by hand) checks that `v` + `VERSION` (a trailing `-SNAPSHOT` is dropped) is a new tag and starts `release.yml` on `main` with that version and commit. It creates no tag.
+- **Create Release** (Actions tab, run by hand) checks that `v` + `VERSION` (a trailing `-SNAPSHOT` is dropped) is a new tag and starts `release.yml` on `main` with that version and commit. It creates no tag. It stops if nothing but `VERSION`, docs, examples, Markdown or CI files changed since the last release tag.
 - **release.yml** runs build, detekt and tests on that commit, publishes to Maven Central and waits until Central serves it. Only then does it create the tag and GitHub release and bump `VERSION` on `main` to the next patch, so a failed or cancelled release leaves no tag.
 - **publish.yml** (run by hand) tests the setup: `dry-run`, `snapshot` or `upload` (uploads without releasing).
 
