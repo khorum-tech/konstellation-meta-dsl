@@ -51,8 +51,9 @@ jobs:
       mode: dry-run
 
   # Checks the README quick start against examples/quickstart and the real versions (version
-  # catalog, latest release tag and Maven Central), then builds and runs the example against
-  # the published artifacts.
+  # catalog and Maven Central), then builds and runs the example against the published
+  # artifacts. meta-dsl goes by Maven Central, not the newest tag, because a tag can exist for
+  # a release that never reached Central (v1.0.18).
   readme-quickstart:
     name: README quick start
     permissions:
@@ -62,7 +63,7 @@ jobs:
       versions: |
         kotlin   plugin:org.jetbrains.kotlin.jvm                       catalog:kotlin
         ksp      plugin:com.google.devtools.ksp                        catalog:ksp
-        metaDsl  org.khorum.oss.konstellation:konstellation-meta-dsl   release-tag
+        metaDsl  org.khorum.oss.konstellation:konstellation-meta-dsl   central:org.khorum.oss.konstellation:konstellation-meta-dsl
         dsl      org.khorum.oss.konstellation:konstellation-dsl        central:org.khorum.oss.konstellation:konstellation-dsl
 
   notify-discord:
