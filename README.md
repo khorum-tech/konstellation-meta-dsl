@@ -23,8 +23,8 @@ processor through KSP:
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.1.20"
-    id("com.google.devtools.ksp") version "2.1.20-1.0.32"
+    kotlin("jvm") version "2.5.0"
+    id("com.google.devtools.ksp") version "2.3.15"
     application
 }
 

@@ -8,7 +8,7 @@ Published annotation and utility artifact for the Konstellation KSP-based DSL co
 
 - **Group:** `org.khorum.oss.konstellation`
 - **Package:** `io.violabs.konstellation.metaDsl`
-- **Kotlin:** 2.1.20, **Java:** 21
+- **Kotlin:** 2.5.0 (published classes target Kotlin 2.2, see `kotlin-consumer` in the version catalog), **Java:** 21
 - **Version:** tracked in `VERSION` file (semver)
 
 ## Build Commands
@@ -32,8 +32,8 @@ Debug KSP logging: `./gradlew clean build -Ddebug=true`
 
 Releases go to Maven Central (namespace `org.khorum.oss`) through the `com.vanniktech.maven.publish` plugin and the shared workflows in `khorum-tech/public-cicd`.
 
-- **Create Release** (Actions tab, run by hand) tags `main` as `v` + `VERSION` (a trailing `-SNAPSHOT` is dropped), creates the GitHub release and starts `release.yml`.
-- **release.yml** runs build, detekt and tests, publishes to Maven Central, then bumps `VERSION` on `main` to the next patch.
+- **Create Release** (Actions tab, run by hand) checks that `v` + `VERSION` (a trailing `-SNAPSHOT` is dropped) is a new tag and starts `release.yml` on `main` with that version and commit. It creates no tag.
+- **release.yml** runs build, detekt and tests on that commit, publishes to Maven Central and waits until Central serves it. Only then does it create the tag and GitHub release and bump `VERSION` on `main` to the next patch, so a failed or cancelled release leaves no tag.
 - **publish.yml** (run by hand) tests the setup: `dry-run`, `snapshot` or `upload` (uploads without releasing).
 
 Secrets: `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (Central Portal user token), `GPG_SIGNING_KEY`, `GPG_SIGNING_PASSWORD`.

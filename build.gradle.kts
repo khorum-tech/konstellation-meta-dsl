@@ -1,17 +1,30 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinJvm
+import com.vanniktech.maven.publish.SourcesJar
 import org.gradle.kotlin.dsl.invoke
 import org.gradle.kotlin.dsl.named
-import org.jetbrains.dokka.gradle.DokkaTask
+import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import java.net.URI
 import java.util.Properties
 import kotlin.apply
 import kotlin.collections.component1
 import kotlin.collections.component2
 
+buildscript {
+    dependencies {
+        constraints {
+            // Kover's coverage reporter still pulls freemarker 2.3.32, which has a known
+            // vulnerability; this lifts it to the fixed version from the version catalog.
+            classpath(libs.freemarker)
+        }
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.dokka)
+    alias(libs.plugins.dokka.javadoc)
     alias(libs.plugins.ksp)
     alias(libs.plugins.detekt)
     alias(libs.plugins.kover)
@@ -56,7 +69,14 @@ detekt {
 }
 
 kotlin {
+    // Consumers on an older Kotlin can only read classes compiled for their version or the one
+    // after it, so the published classes and the kotlin-stdlib they pull in stay on
+    // kotlin-consumer from the version catalog, whatever Kotlin version builds this project.
+    val consumerKotlin = libs.versions.kotlin.consumer.get()
+    coreLibrariesVersion = consumerKotlin
     compilerOptions {
+        apiVersion = KotlinVersion.fromVersion(consumerKotlin.substringBeforeLast('.'))
+        languageVersion = KotlinVersion.fromVersion(consumerKotlin.substringBeforeLast('.'))
         freeCompilerArgs.addAll("-Xjsr305=strict")
     }
 }
@@ -85,18 +105,20 @@ if (secretPropsFile.exists()) {
 }
 
 
-tasks.named<DokkaTask>("dokkaJavadoc") {
-    dokkaSourceSets {
-        named("main") {
-            includeNonPublic.set(true)
-            skipDeprecated.set(true)
-            jdkVersion.set(17)
-            sourceLink {
-                val uri: URI = URI.create("https://github.com/khorum-tech/konstellation-meta-dsl")
-                this.remoteUrl.set(uri.toURL())
-                this.remoteLineSuffix.set("#L")
-                this.localDirectory.set(project.projectDir)
-            }
+dokka {
+    dokkaSourceSets.named("main") {
+        documentedVisibilities(
+            VisibilityModifier.Public,
+            VisibilityModifier.Protected,
+            VisibilityModifier.Internal,
+            VisibilityModifier.Private,
+        )
+        skipDeprecated.set(true)
+        jdkVersion.set(17)
+        sourceLink {
+            remoteUrl("https://github.com/khorum-tech/konstellation-meta-dsl")
+            remoteLineSuffix.set("#L")
+            localDirectory.set(project.projectDir)
         }
     }
 }
@@ -105,8 +127,8 @@ mavenPublishing {
     // Builds the -sources.jar and the Dokka -javadoc.jar that Maven Central requires.
     configure(
         KotlinJvm(
-            javadocJar = JavadocJar.Dokka("dokkaJavadoc"),
-            sourcesJar = true,
+            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationJavadoc"),
+            sourcesJar = SourcesJar.Sources(),
         )
     )
 
