@@ -29,7 +29,7 @@ plugins {
 }
 
 dependencies {
-    implementation("org.khorum.oss.konstellation:konstellation-meta-dsl:1.0.19")
+    implementation("org.khorum.oss.konstellation:konstellation-meta-dsl:1.0.20")
     ksp("org.khorum.oss.konstellation:konstellation-dsl:2.0.16")
 }
 
